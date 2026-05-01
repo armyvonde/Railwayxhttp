@@ -62,7 +62,6 @@ const server = createServer(async (req, res) => {
 
     if (upstream.body) {
       await pipeline(Readable.fromWeb(upstream.body), res).catch((err) => {
-        // کلاینت connection رو قطع کرده — این رفتار طبیعیه، نیازی به log نیست
         if (err.code !== "ERR_STREAM_PREMATURE_CLOSE") {
           console.error("pipeline error:", err);
         }
@@ -71,7 +70,6 @@ const server = createServer(async (req, res) => {
       res.end();
     }
   } catch (err) {
-    // اگر کلاینت قبل از شروع قطع کرد، ignore کن
     if (err.code === "ERR_STREAM_PREMATURE_CLOSE") return;
 
     console.error("relay error:", err);
